@@ -37,12 +37,21 @@ function startRound(inputValue, result){
 
 // Step 6: End your game.
 function endGame(){
-    myInput.remove()
-    displayQuestion.remove()
-    submitButton.remove()
-    roundNumber.remove()
-    score.remove()
+    // myInput.remove()
+    myInput.style.display = 'none'
+    // displayQuestion.remove()
+    displayQuestion.style.display = 'none'
+    // submitButton.remove()
+    submitButton.style.display = 'none'
+    // roundNumber.remove()
+    roundNumber.style.display = 'none'
+    // score.remove()
+    score.style.display = 'none'
+
     response.innerText = `GAME HAS BEEN ENDED! Your Score: ${currentScore}`
+
+    // Check if user wants to play again.
+    playAgain.innerText = "PlayAgain"
     return
 }
 
@@ -61,6 +70,8 @@ function showResponse(status){
     else{
         response.innerHTML = "Incorrect"
     }
+
+    return
 }
 
 // Step 9: Compare input values and result
@@ -171,6 +182,7 @@ let roundNumber = document.querySelector('.roundNumber')
 let score = document.querySelector('.score')
 let form = document.querySelector('form')
 let response = document.querySelector('.response')
+let playAgain = document.querySelector('.playAgain')
 
 // Step 2:Initialize variables.
 let currentRound = 1
@@ -188,4 +200,25 @@ form.addEventListener('submit', function(e){
     e.preventDefault()
     inputValue = parseInt(myInput.value)
     startRound(inputValue, result)
+})
+
+// Step 14: Check if user want to play again
+playAgain.addEventListener('click', function(){
+    response.innerText = ""
+    myInput.style.display = 'block'
+    displayQuestion.style.display = 'flex'
+    submitButton.style.display = 'block'
+    roundNumber.style.display = 'block'
+    score.style.display = 'block'
+    myInput.value = ""
+
+    playAgain.innerHTML = ""
+    currentRound = 1
+    currentScore = 0
+    inputValue = undefined
+    result = undefined
+    opr = undefined
+    opr = undefined
+    gameControl = true
+    showOnDisplay()
 })
